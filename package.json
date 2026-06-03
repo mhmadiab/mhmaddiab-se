@@ -1,0 +1,32 @@
+{
+  "name": "se2",
+  "version": "1.0.0",
+  "main": "build/index.js",
+  "scripts": {
+    "lint": "eslint src",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "clean": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\"",
+    "prebuild": "npm run clean && npm run lint",
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node build/index.js",
+    "dev": "ts-node-dev --respawn src/app.ts"
+  },
+  "keywords": [],
+  "author": "Mohammad Diab",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "eslint": "^9.39.4",
+    "globals": "^17.6.0",
+    "jiti": "^2.7.0",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.60.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
